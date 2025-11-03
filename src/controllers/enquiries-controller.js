@@ -13,7 +13,9 @@ export async function createEnquiry(req, res) {
     }
 
     // Ensure user is admin
-    const roles = Array.isArray(req.user.roles) ? req.user.roles : [req.user.roles];
+    const roles = Array.isArray(req.user.roles)
+      ? req.user.roles
+      : [req.user.roles];
     const isAdmin = roles.some((r) => String(r).toLowerCase() === "admin");
     if (!isAdmin) {
       ErrorResponse.error = { explanation: "Admin role required" };
@@ -84,7 +86,9 @@ export async function updateEnquiry(req, res) {
     }
 
     // Ensure admin
-    const roles = Array.isArray(req.user.roles) ? req.user.roles : [req.user.roles];
+    const roles = Array.isArray(req.user.roles)
+      ? req.user.roles
+      : [req.user.roles];
     const isAdmin = roles.some((r) => String(r).toLowerCase() === "admin");
     if (!isAdmin) {
       ErrorResponse.error = { explanation: "Admin role required" };
@@ -113,7 +117,9 @@ export async function deleteEnquiry(req, res) {
     }
 
     // Ensure admin
-    const roles = Array.isArray(req.user.roles) ? req.user.roles : [req.user.roles];
+    const roles = Array.isArray(req.user.roles)
+      ? req.user.roles
+      : [req.user.roles];
     const isAdmin = roles.some((r) => String(r).toLowerCase() === "admin");
     if (!isAdmin) {
       ErrorResponse.error = { explanation: "Admin role required" };

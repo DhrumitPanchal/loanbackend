@@ -8,7 +8,9 @@ class EnquiryRepository extends CrudRepository {
 
   async findByPan(panNo, limit = 10) {
     try {
-      const enquiries = await Enquiry.find({ panNo: { $regex: new RegExp(panNo, "i") } })
+      const enquiries = await Enquiry.find({
+        panNo: { $regex: new RegExp(panNo, "i") },
+      })
         .limit(limit)
         .exec();
       return enquiries;

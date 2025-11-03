@@ -41,8 +41,14 @@ class EnquiriesService {
       const searchConditions = [];
       if (parsedSearchFields && Object.keys(parsedSearchFields).length > 0) {
         for (const [field, term] of Object.entries(parsedSearchFields)) {
-          if (term !== undefined && term !== null && String(term).trim() !== "") {
-            searchConditions.push({ [field]: { $regex: String(term), $options: "i" } });
+          if (
+            term !== undefined &&
+            term !== null &&
+            String(term).trim() !== ""
+          ) {
+            searchConditions.push({
+              [field]: { $regex: String(term), $options: "i" },
+            });
           }
         }
       }
